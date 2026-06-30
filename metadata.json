@@ -1,0 +1,6 @@
+{
+  "name": "CivicPulse",
+  "description": "CivicPulse: From Complaint to Accountability in Under 60 Seconds. An infrastructure issue reporting and resolution platform for civilians and governments.",
+  "requestFramePermissions": ["geolocation", "camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

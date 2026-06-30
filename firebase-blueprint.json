@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Incident": {
+      "title": "Incident",
+      "description": "CivicPulse Incident / Grievance Report",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "location": { "type": "string" },
+        "city": { "type": "string" },
+        "country": { "type": "string" },
+        "status": { "type": "string" },
+        "reportingUser": { "type": "string" },
+        "aiPriority": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "image": { "type": "string" },
+        "assignedAgency": { "type": "string" },
+        "slaTimeLeft": { "type": "string" },
+        "description": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "currentStage": { "type": "string" },
+        "stageHistory": { "type": "array" },
+        "visualSeverityRating": { "type": "number" },
+        "confidenceJustification": { "type": "string" },
+        "contextualMarkers": { "type": "array" },
+        "civicTrustScore": { "type": "number" },
+        "priorityScore": { "type": "number" },
+        "duplicateCount": { "type": "number" },
+        "assignedContractorName": { "type": "string" },
+        "assignedContractorPhone": { "type": "string" },
+        "assignedContractorCompany": { "type": "string" },
+        "workforceAllocated": { "type": "number" },
+        "budgetSpent": { "type": "number" },
+        "internalNotes": { "type": "string" },
+        "resolutionUpdate": { "type": "string" }
+      },
+      "required": [
+        "id",
+        "type",
+        "location",
+        "city",
+        "country",
+        "status",
+        "reportingUser",
+        "aiPriority",
+        "timestamp",
+        "image",
+        "assignedAgency",
+        "slaTimeLeft",
+        "description",
+        "latitude",
+        "longitude",
+        "currentStage",
+        "stageHistory"
+      ]
+    }
+  },
+  "firestore": {
+    "incidents/{incidentId}": {
+      "schema": "Incident",
+      "description": "Platform-wide civil complaints and progress reports"
+    }
+  }
+}

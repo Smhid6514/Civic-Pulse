@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default-deny catch-all net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Incidents Collection
+    match /incidents/{incidentId} {
+      allow read, list: if true;
+      allow create, update: if isValidIncident();
+      allow delete: if false; // Deletion is not allowed in CivicPulse
+    }
+
+    // Strict validation blueprint to protect against data corruption and over-injection
+    function isValidIncident() {
+      let data = request.resource.data;
+      return data.id is string && data.id.size() <= 128
+        && data.type is string && data.type.size() <= 128
+        && data.location is string && data.location.size() <= 500
+        && data.city is string && data.city.size() <= 128
+        && (data.country == 'India' || data.country == 'US')
+        && data.status is string && data.status.size() <= 64
+        && data.reportingUser is string && data.reportingUser.size() <= 128
+        && data.aiPriority is string && data.aiPriority.size() <= 64
+        && data.timestamp is string && data.timestamp.size() <= 64
+        && data.image is string && data.image.size() <= 2048
+        && data.assignedAgency is string && data.assignedAgency.size() <= 256
+        && data.slaTimeLeft is string && data.slaTimeLeft.size() <= 64
+        && data.description is string && data.description.size() <= 2000
+        && (data.latitude is float || data.latitude is int)
+        && (data.longitude is float || data.longitude is int)
+        && data.currentStage is string && data.currentStage.size() <= 64
+        && data.stageHistory is list;
+    }
+  }
+}
